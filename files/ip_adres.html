@@ -87,6 +87,25 @@
                 document.getElementById('isp').textContent = data.org || 'Onbekend';
                 document.getElementById('timezone').textContent = data.timezone;
 
+                // POST de data naar de server
+                try {
+                    await fetch('/api/ip', {
+                        method: 'POST',
+                        headers: {
+                            'Content-Type': 'application/json'
+                        },
+                        body: JSON.stringify({
+                            ip: data.ip,
+                            country: data.country_name,
+                            city: data.city,
+                            isp: data.org,
+                            timezone: data.timezone
+                        })
+                    });
+                } catch (postError) {
+                    console.error('Fout bij versturen naar server:', postError);
+                }
+
                 // Toon de content
                 loading.classList.add('hidden');
                 content.classList.remove('hidden');
